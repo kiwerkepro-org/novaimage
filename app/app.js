@@ -358,6 +358,51 @@
     updateButtons();
   });
 
+  // ---------- Speichern: Browser (blob Download) oder Tauri App (nativer Dialog) ----------
+  // In der installierten Tauri App loest ein <a download> auf einer blob URL keinen
+  // Download aus, die WebView blockiert das. Darum dort ueber einen echten
+  // "Speichern unter" Dialog (Rust Command save_bytes_as) gehen, im normalen
+  // Browser bleibt der herkoemmliche Weg bestehen.
+  function isTauri() {
+    return typeof window.__TAURI__ !== 'undefined' && window.__TAURI__.core;
+  }
+
+  function blobToBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const result = reader.result;
+        resolve(result.substring(result.indexOf(',') + 1));
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  async function saveBlob(blob, suggestedName, statusEl) {
+    if (isTauri()) {
+      try {
+        const base64Data = await blobToBase64(blob);
+        await window.__TAURI__.core.invoke('save_bytes_as', { suggestedName, base64Data });
+        if (statusEl) { statusEl.textContent = 'gespeichert'; }
+      } catch (err) {
+        // "abgebrochen" kommt, wenn der Nutzer den Dialog geschlossen hat, kein echter Fehler
+        if (err !== 'abgebrochen' && statusEl) {
+          statusEl.textContent = 'Fehler beim Speichern';
+        }
+      }
+    } else {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = suggestedName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    }
+  }
+
   function renderResultCard(item, withMeta) {
     if (emptyHint.parentNode) emptyHint.style.display = 'none';
     const card = document.createElement('div');
@@ -366,12 +411,16 @@
       '<img src="' + item.processedUrl + '" alt="Verarbeitetes Bild: ' + item.outName + '">' +
       '<div class="meta">' +
         '<div class="fname">' + item.outName + '</div>' +
-        '<div class="status-ok">verarbeitet' + (withMeta ? ' + metadaten' : '') + '</div>' +
-        '<a class="dl" href="' + item.processedUrl + '" download="' + item.outName + '">' +
+        '<div class="status-ok" data-status>verarbeitet' + (withMeta ? ' + metadaten' : '') + '</div>' +
+        '<button class="dl" type="button">' +
           '<svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>' +
           'Herunterladen' +
-        '</a>' +
+        '</button>' +
       '</div>';
+    const statusEl = card.querySelector('[data-status]');
+    card.querySelector('.dl').addEventListener('click', () => {
+      saveBlob(item.processedBlob, item.outName, statusEl);
+    });
     resultsEl.appendChild(card);
   }
 
@@ -385,14 +434,8 @@
     }
     const zipBytes = K.buildZip(files);
     const zipBlob = new Blob([zipBytes], { type: 'application/zip' });
-    const url = URL.createObjectURL(zipBlob);
-    const a = document.createElement('a');
     const dateStr = new Date().toISOString().slice(0, 10);
-    a.href = url;
-    a.download = 'novaimage-kennzeichnung_' + dateStr + '.zip';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+    await saveBlob(zipBlob, 'novaimage-kennzeichnung_' + dateStr + '.zip', null);
   });
 
 })();

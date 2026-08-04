@@ -5,6 +5,13 @@ Anwendung mit Installer (.exe und .msi) verpackt. Der Installer selbst kann nich
 dieser Sandbox gebaut werden (Linux, kein Rust, keine Windows Build Werkzeuge, keine
 Root Rechte), sondern nur auf einem Windows Rechner oder per GitHub Actions.
 
+Hinweis zum Download-Fix: Seit der Version mit dem `save_bytes_as` Rust Command (native
+Speichern-Dialoge via `rfd`) wurde der Rust Code hier nicht kompiliert, nur auf gueltige
+Konfiguration (JSON/TOML) und Klammerbalance geprueft, da kein Rust Compiler in dieser
+Umgebung verfuegbar ist. Der naechste Build (lokal oder per GitHub Actions) ist damit der
+erste echte Kompilier-Test. Falls er fehlschlaegt, bitte die Fehlermeldung schicken, dann
+wird gezielt nachgebessert.
+
 ## Weg 1: Auf dem eigenen Windows Rechner bauen
 
 Einmalige Voraussetzungen:
