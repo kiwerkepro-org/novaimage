@@ -13,9 +13,13 @@ gemäß Art. 50 EU KI Verordnung.
 
 ## Hintergrund
 
-Artikel 50 der EU KI Verordnung (KI VO) verlangt seit dem 2. August 2026, dass bestimmte KI generierte Inhalte maschinenlesbar gekennzeichnet werden, vorrangig durch Wasserzeichen oder Metadaten. Betroffen sind unter anderem Personen und Unternehmen, die KI generierte Bilder etwa im Marketing einsetzen. Bei Verstößen drohen Bußgelder bis zu 15 Millionen Euro oder 3 Prozent des Jahresumsatzes.
+Artikel 50 der EU KI Verordnung (KI VO) ist seit dem 2. August 2026 in Kraft und regelt mehrere unterschiedliche Pflichten. Absatz 2 verlangt von Anbietern von KI Systemen, also zum Beispiel Midjourney, OpenAI oder Adobe, dass deren generierte Bild-, Audio- und Videoinhalte maschinenlesbar als künstlich erzeugt gekennzeichnet werden. Diese Pflicht trifft die Hersteller der KI Systeme, nicht die Nutzerinnen und Nutzer der damit erzeugten Inhalte.
 
-Wichtig: NovaImage stellt keine Rechtsberatung dar. Ein Label allein ersetzt keine rechtliche Prüfung im Einzelfall. Satirische, redaktionell kontrollierte oder künstlerische Inhalte können unter Umständen ausgenommen sein. Im Zweifel rechtlichen Rat einholen.
+Wer als Person oder Unternehmen KI generierte Bilder etwa im Marketing einsetzt, fällt in der Regel unter Absatz 4: die Pflicht, sogenannte Deepfakes offenzulegen. Diese Offenlegungspflicht verlangt eine erkennbare Kennzeichnung, keine maschinenlesbaren Metadaten. Genau hier setzt NovaImage an: Das sichtbare Label ist der Teil, der für Anwenderinnen und Anwender tatsächlich relevant ist. Die zusätzlichen, unsignierten Metadaten sind ein optionales Extra für mehr Transparenz, kein Ersatz für die maschinenlesbare Kennzeichnung nach Absatz 2, die technisch ohnehin nur die KI Anbieter selbst leisten können.
+
+Bei Verstößen gegen Art. 50 drohen Bußgelder bis zu 15 Millionen Euro oder 3 Prozent des Jahresumsatzes.
+
+Wichtig: NovaImage stellt keine Rechtsberatung dar und entscheidet nicht, ob ein konkretes Bild überhaupt kennzeichnungspflichtig ist, etwa ob es sich rechtlich um einen Deepfake handelt. Diese Vorfrage muss weiterhin selbst beantwortet werden. Ein Label allein ersetzt keine rechtliche Prüfung im Einzelfall. Satirische, redaktionell kontrollierte oder künstlerische Inhalte können unter Umständen ausgenommen sein. Im Zweifel rechtlichen Rat einholen.
 
 ## Ordnerstruktur
 
@@ -60,6 +64,7 @@ Dunkel/Hell lässt sich oben rechts umschalten, Standard ist Dunkel. Die Einstel
 
 - Kein Ersatz für eine rechtliche Einzelfallprüfung.
 - Metadaten können beim Weiterverarbeiten des Bildes (z.B. erneutes Speichern in einem anderen Programm) verloren gehen. Das sichtbare Label bleibt in diesem Fall trotzdem erhalten.
+- Metadaten-Verlust bei Weiterverarbeitung: Nicht nur CMS wie WordPress erzeugen beim Hochladen automatisch neue Bildgrößen und verlieren dabei die XMP/iTXt Metadaten. Dasselbe passiert typischerweise auch bei Social-Media-Plattformen (Instagram, Facebook, LinkedIn, X und ähnliche), bei Messengern (WhatsApp, Telegram) sowie bei vielen Bildoptimierern, CDNs und Komprimierungswerkzeugen. Das ist ein bekanntes Verhalten dieser Systeme, kein Fehler von NovaImage. Das sichtbare Label übersteht das trotzdem, da es fest ins Bild gebrannt ist. Für die meisten Weiterverbreitungswege ist deshalb vor allem das sichtbare Label verlässlich, die Metadaten eher ein Extra für Fälle ohne weitere Zwischenverarbeitung.
 - Erkennt nicht automatisch, ob ein Bild tatsächlich KI generiert wurde. Das muss vorher bekannt sein beziehungsweise vom Nutzer festgelegt werden.
 - Keine kryptographisch signierten C2PA Content Credentials, nur unsigniertes IPTC/XMP.
 
