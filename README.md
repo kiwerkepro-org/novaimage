@@ -63,3 +63,10 @@ Dunkel/Hell laesst sich oben rechts umschalten, Standard ist Dunkel. Die Einstel
 
 - Videokennzeichnung als spaetere Erweiterung.
 - Optional: In-App Auto Update ueber Tauri Updater Plugin (braeuchte zusaetzliche Signierschluessel).
+- Code Signing des Windows Installers ueber SignPath Foundation (kostenlos fuer Open Source Projekte),
+  damit die SmartScreen Warnung beim ersten Start verschwindet. Voraussetzung (MIT Lizenz) ist erfuellt,
+  Anmeldung bei signpath.org steht noch aus.
+
+## Lizenz
+
+MIT, siehe [LICENSE](LICENSE).
