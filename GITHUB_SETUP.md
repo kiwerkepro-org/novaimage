@@ -33,8 +33,8 @@ cd "C:\KIW-SCHMIEDE\KI-KENNZEICHNUNG" && git init && git add . && git commit -m 
 
 4. Nach erfolgreichem Lauf (ein paar Minuten, da Rust auf dem Runner kompiliert wird)
    findest du im jeweiligen Workflow Lauf unter **Artifacts** die Datei
-   `ki-kennzeichner-windows-installer` zum Herunterladen, darin enthalten die fertigen
-   `.exe` (NSIS) und `.msi` Installer.
+   `novaimage-windows-installer` zum Herunterladen, darin enthalten der fertige
+   `.exe` (NSIS) Installer.
 
 ## Später: automatische GitHub Releases
 

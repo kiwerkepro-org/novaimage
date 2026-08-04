@@ -1,9 +1,20 @@
 # Bauanleitung: NovaImage Windows Installer
 
 Dieses Verzeichnis enthält das Tauri Projekt, das NovaImage als eigenständige Windows
-Anwendung mit Installer (.exe und .msi) verpackt. Der Installer selbst kann nicht in
-dieser Sandbox gebaut werden (Linux, kein Rust, keine Windows Build Werkzeuge, keine
-Root Rechte), sondern nur auf einem Windows Rechner oder per GitHub Actions.
+Anwendung mit NSIS Installer (.exe) verpackt. Bewusst nur NSIS, kein MSI mehr, siehe
+Hinweis weiter unten. Der Installer selbst kann nicht in dieser Sandbox gebaut werden
+(Linux, kein Rust, keine Windows Build Werkzeuge, keine Root Rechte), sondern nur auf
+einem Windows Rechner oder per GitHub Actions.
+
+Hinweis zu doppelten Installationen: Bis Version 0.1.3 wurden testweise sowohl NSIS
+als auch MSI gebaut, das Update-System von `tauri-action` bevorzugt dabei intern MSI,
+auch wenn ursprünglich per NSIS installiert wurde. Das führt zu zwei getrennten
+Einträgen unter "Installierte Apps" (ein NSIS-Eintrag benutzerbezogen, ein MSI-Eintrag
+maschinenweit), ein bekanntes Tauri Verhalten, kein Fehler unsererseits. Ab Version
+0.1.4 wird nur noch NSIS gebaut, dadurch kann das nicht mehr passieren. Bereits
+vorhandene doppelte Installationen müssen einmalig manuell über Windows Einstellungen
+-> Apps -> Installierte Apps entfernt werden (beide NovaImage Einträge deinstallieren),
+danach die aktuelle NSIS Version sauber neu installieren.
 
 Hinweis zum Download-Fix: Seit der Version mit dem `save_bytes_as` Rust Command (native
 Speichern-Dialoge via `rfd`) wurde der Rust Code hier nicht kompiliert, nur auf gültige
@@ -31,8 +42,7 @@ npm run tauri build
 Installer liegt danach unter:
 
 ```
-src-tauri\target\release\bundle\nsis\NovaImage_0.1.0_x64-setup.exe
-src-tauri\target\release\bundle\msi\NovaImage_0.1.0_x64_en-US.msi
+src-tauri\target\release\bundle\nsis\NovaImage_<Version>_x64-setup.exe
 ```
 
 Zum Testen ohne Installer, mit Live Neuladen: `npm run tauri dev`
@@ -63,8 +73,8 @@ git push origin v0.2.0
 ```
 
 4. Der Tag-Push löst den Workflow erneut aus, baut den Installer und legt diesmal
-   zusätzlich automatisch ein GitHub Release mit dem Namen des Tags an, der Installer
-   (.exe und .msi) hängt als Download-Datei direkt am Release, dauerhaft, nicht nur
+   zusätzlich automatisch ein GitHub Release mit dem Namen des Tags an, der NSIS
+   Installer (.exe) hängt als Download-Datei direkt am Release, dauerhaft, nicht nur
    30 Tage. Zu finden im Repository unter dem Reiter "Releases" (rechte Seitenleiste
    auf der Hauptseite des Repos).
 
@@ -108,9 +118,9 @@ Ganz normal wie jedes andere Windows Programm, über einen der folgenden Wege:
 - Oder, falls per NSIS mit Startmenü-Eintrag installiert: Startmenü -> NovaImage
   Ordner -> "Uninstall NovaImage"
 
-Das funktioniert automatisch, weil sowohl der NSIS- als auch der MSI-Installer von
-Tauri einen regulären Windows Deinstallations-Eintrag anlegen, dafür muss nichts
-zusätzlich konfiguriert werden.
+Das funktioniert automatisch, weil der NSIS-Installer von Tauri einen regulären
+Windows Deinstallations-Eintrag anlegt, dafür muss nichts zusätzlich konfiguriert
+werden.
 
 ## Warum überhaupt eine eigene App statt der HTML Datei
 
