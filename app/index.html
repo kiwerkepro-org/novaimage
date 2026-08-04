@@ -30,6 +30,7 @@
     </button>
   </header>
 
+  <main>
   <div class="privacy-note">
     <strong>Läuft lokal:</strong> Bildverarbeitung passiert ausschliesslich in diesem Fenster,
     es werden keine Bilder hochgeladen oder irgendwohin gesendet. Schriftarten werden beim ersten
@@ -42,25 +43,25 @@
       <div class="panel">
         <h2>Label / Branding</h2>
 
-        <div class="row">
-          <label>Art des Labels</label>
+        <fieldset class="row" style="border:none;padding:0;margin:0 0 14px 0;">
+          <legend style="font-size:13px;font-weight:600;margin-bottom:4px;padding:0;">Art des Labels</legend>
           <div class="radio-group">
             <label><input type="radio" name="labelMode" value="text" checked> Text</label>
             <label><input type="radio" name="labelMode" value="logo"> Eigenes Logo</label>
           </div>
-        </div>
+        </fieldset>
 
         <div class="row" id="textOptions">
-          <label>Labeltext</label>
+          <label for="labelText">Labeltext</label>
           <input type="text" id="labelText" value="KI-generiert">
 
           <div class="row-inline" style="margin-top:10px;">
             <div style="flex:1;">
-              <label>Hintergrund</label>
+              <label for="bgColor">Hintergrund</label>
               <input type="color" id="bgColor" value="#111827">
             </div>
             <div style="flex:1;">
-              <label>Textfarbe</label>
+              <label for="textColor">Textfarbe</label>
               <input type="color" id="textColor" value="#F4F5F7">
             </div>
           </div>
@@ -71,12 +72,12 @@
         </div>
 
         <div class="row" id="logoOptions" style="display:none;">
-          <label>Eigenes Logo (PNG mit Transparenz empfohlen, JPEG geht auch)</label>
+          <label for="logoInput">Eigenes Logo (PNG mit Transparenz empfohlen, JPEG geht auch)</label>
           <input type="file" id="logoInput" accept="image/*">
         </div>
 
         <div class="row">
-          <label>Position</label>
+          <label for="position">Position</label>
           <select id="position">
             <option value="br" selected>Unten rechts</option>
             <option value="bl">Unten links</option>
@@ -86,17 +87,17 @@
         </div>
 
         <div class="row">
-          <label>Groesse <span class="value-tag" id="sizeTag">18%</span></label>
+          <label for="sizePercent">Groesse <span class="value-tag" id="sizeTag">18%</span></label>
           <input type="range" id="sizePercent" min="6" max="40" value="18">
         </div>
 
         <div class="row">
-          <label>Randabstand <span class="value-tag" id="marginTag">3%</span></label>
+          <label for="marginPercent">Randabstand <span class="value-tag" id="marginTag">3%</span></label>
           <input type="range" id="marginPercent" min="1" max="12" value="3">
         </div>
 
         <div class="row">
-          <label>Deckkraft <span class="value-tag" id="opacityTag">90%</span></label>
+          <label for="opacity">Deckkraft <span class="value-tag" id="opacityTag">90%</span></label>
           <input type="range" id="opacity" min="30" max="100" value="90">
         </div>
       </div>
@@ -108,14 +109,14 @@
           <label for="writeMetadata">Zusaetzlich maschinenlesbare Metadaten einbetten</label>
         </div>
         <div class="row" id="metaOptions" style="margin-top:14px;">
-          <label>Art der KI Beteiligung</label>
+          <label for="sourceType">Art der KI Beteiligung</label>
           <select id="sourceType">
             <option value="trainedAlgorithmicMedia">Vollstaendig KI generiert</option>
             <option value="compositeWithTrainedAlgorithmicMedia">KI unterstuetzt / bearbeitet</option>
           </select>
         </div>
         <div class="row">
-          <label>Beschreibungstext in den Metadaten</label>
+          <label for="metaText">Beschreibungstext in den Metadaten</label>
           <textarea id="metaText">Dieses Bild wurde mit Kuenstlicher Intelligenz erstellt beziehungsweise bearbeitet. Kennzeichnung gemaess Art. 50 EU KI Verordnung.</textarea>
         </div>
         <div class="hint-small">
@@ -129,8 +130,9 @@
     <div>
       <div class="panel">
         <h2>Bilder</h2>
-        <div class="dropzone" id="dropzone">
-          <div class="dz-icon">
+        <div class="dropzone" id="dropzone" role="button" tabindex="0"
+             aria-label="Bilder hochladen. Klicken oder Dateien hierher ziehen, mehrere Bilder moeglich">
+          <div class="dz-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5-5 5 5M12 5v13"/></svg>
           </div>
           <div><strong>Bilder hierher ziehen</strong> oder klicken zum Auswaehlen</div>
@@ -155,10 +157,10 @@
 
       <div class="panel">
         <h2>Vorschau</h2>
-        <select id="previewSelect" class="preview-select" style="display:none;"></select>
+        <select id="previewSelect" class="preview-select" style="display:none;" aria-label="Bild fuer Vorschau auswaehlen"></select>
         <div class="preview-box">
           <div class="preview-empty" id="previewEmpty">Sobald ein Bild ausgewaehlt ist, erscheint hier eine Live-Vorschau des Labels.</div>
-          <canvas id="previewCanvas" style="display:none;"></canvas>
+          <canvas id="previewCanvas" role="img" aria-label="Live Vorschau der Kennzeichnung" style="display:none;"></canvas>
         </div>
       </div>
 
@@ -170,6 +172,7 @@
       </div>
     </div>
   </div>
+  </main>
 
   <div class="footer-note">
     Hinweis: NovaImage stellt keine Rechtsberatung dar und ersetzt keine juristische

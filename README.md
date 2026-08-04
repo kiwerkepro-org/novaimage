@@ -42,6 +42,7 @@ Dunkel/Hell laesst sich oben rechts umschalten, Standard ist Dunkel. Die Einstel
 - Zusaetzliche Metadaten werden als iTXt Chunks in die PNG Datei geschrieben: ein Beschreibungstext sowie ein XMP Paket mit IPTC `DigitalSourceType` (`trainedAlgorithmicMedia` fuer vollstaendig KI generiert, `compositeWithTrainedAlgorithmicMedia` fuer KI unterstuetzt bearbeitet). Bewusst unsigniert, kein C2PA Zertifikat.
 - Der ZIP Download wird ohne externe Bibliothek erzeugt (Store Format, unkomprimiert).
 - Farben/Schriften (Space Grotesk, Inter, JetBrains Mono) nach KI-WERKE Brand Guide. Schriften werden online von Google Fonts geladen, offline greift ein Systemschrift Fallback, die Bildverarbeitung selbst bleibt davon unberuehrt und funktioniert immer offline.
+- Barrierefreiheit gegen WCAG 2.1 AA geprueft (Kontraste gerechnet, Tastaturbedienung, Label-Verknuepfungen, Alt-Texte). Details siehe Audit vom 2026-08-04 im Gespraechsverlauf, offene Punkte: keine.
 
 ## Grenzen
 
@@ -52,5 +53,5 @@ Dunkel/Hell laesst sich oben rechts umschalten, Standard ist Dunkel. Die Einstel
 
 ## Naechste Schritte (geplant)
 
-- Barrierefreiheit gegen WCAG 2.1 AA pruefen und Feinschliff Lesbarkeit Light Mode.
 - Videokennzeichnung als spaetere Erweiterung.
+- Optional: In-App Auto Update ueber Tauri Updater Plugin (braeuchte zusaetzliche Signierschluessel).

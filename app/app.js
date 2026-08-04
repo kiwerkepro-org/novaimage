@@ -99,6 +99,13 @@
     dropzone.classList.remove('drag');
     handleFiles(e.dataTransfer.files);
   });
+  // Tastaturbedienung: Enter/Leertaste oeffnen die Dateiauswahl, wie ein Klick.
+  dropzone.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
   fileInput.addEventListener('change', (e) => {
     handleFiles(e.target.files);
     fileInput.value = '';
@@ -279,6 +286,7 @@
 
   // ---------- Live Vorschau ----------
   const MAX_PREVIEW_WIDTH = 760;
+  const POSITION_LABELS = { br: 'unten rechts', bl: 'unten links', tr: 'oben rechts', tl: 'oben links' };
   function updatePreview() {
     const item = items.find(it => it.id === previewItemId) || items[0];
     if (!item) {
@@ -297,7 +305,13 @@
     const ctx = previewCanvas.getContext('2d');
     ctx.clearRect(0, 0, w, h);
     ctx.drawImage(item.origImg, 0, 0, w, h);
-    drawBadge(ctx, w, h, currentOpts());
+    const opts = currentOpts();
+    drawBadge(ctx, w, h, opts);
+
+    const posText = POSITION_LABELS[opts.position] || opts.position;
+    const modeText = opts.mode === 'logo' ? 'eigenes Logo' : 'Text "' + opts.text + '"';
+    previewCanvas.setAttribute('aria-label',
+      'Live Vorschau: ' + item.name + ' mit Label (' + modeText + ') ' + posText + ' platziert.');
   }
 
   // ---------- Verarbeitung ----------
@@ -349,7 +363,7 @@
     const card = document.createElement('div');
     card.className = 'card';
     card.innerHTML =
-      '<img src="' + item.processedUrl + '">' +
+      '<img src="' + item.processedUrl + '" alt="Verarbeitetes Bild: ' + item.outName + '">' +
       '<div class="meta">' +
         '<div class="fname">' + item.outName + '</div>' +
         '<div class="status-ok">verarbeitet' + (withMeta ? ' + metadaten' : '') + '</div>' +
