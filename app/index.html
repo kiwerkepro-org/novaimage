@@ -31,6 +31,14 @@
   </header>
 
   <main>
+  <div class="update-banner" id="updateBanner" style="display:none;" role="status" aria-live="polite">
+    <span id="updateBannerText"><strong>Update verfuegbar.</strong> Eine neue Version von NovaImage steht bereit.</span>
+    <div class="update-banner-actions">
+      <button id="updateInstallBtn" type="button">Jetzt installieren</button>
+      <button id="updateDismissBtn" type="button" class="secondary">Spaeter</button>
+    </div>
+  </div>
+
   <div class="privacy-note">
     <strong>Läuft lokal:</strong> Bildverarbeitung passiert ausschliesslich in diesem Fenster,
     es werden keine Bilder hochgeladen oder irgendwohin gesendet. Schriftarten werden beim ersten

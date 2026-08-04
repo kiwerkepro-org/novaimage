@@ -70,16 +70,34 @@ git push origin v0.2.0
 
 ## Wie Updates beim Nutzer ankommen
 
-Aktuell gibt es noch keinen automatischen In-App-Updater (siehe README, "Naechste
-Schritte"), das braeuchte zusaetzliche Signierschluessel fuers Update-Manifest. Bis
-dahin ist der Ablauf manuell:
+Seit Einbau des Tauri Updater Plugins prueft NovaImage beim Start automatisch, ob eine
+neue Version auf GitHub Releases liegt. Falls ja, erscheint ein Banner oben im Fenster
+("Update verfuegbar"), ein Klick auf "Jetzt installieren" laedt das Update herunter,
+installiert es und startet die App neu. Kein manuelles Herunterladen mehr noetig.
 
-1. Neues Release wie oben erzeugen (Tag pushen).
-2. Neue Installer-Datei vom GitHub Release herunterladen.
-3. Installer ausfuehren. Da Produktname und Identifier (`com.kiwerkepro.novaimage`)
-   gleich bleiben, erkennt der NSIS/MSI Installer die vorhandene Installation und
-   ersetzt sie durch die neue Version (Upgrade an Ort und Stelle), ein vorheriges
-   Deinstallieren ist nicht noetig.
+Voraussetzung, damit das funktioniert:
+
+1. Ein Signierschluesselpaar wurde einmalig erzeugt (Minisign, ueber
+   `npx @tauri-apps/cli signer generate`). Der oeffentliche Schluessel steckt bereits
+   in `tauri-app/src-tauri/tauri.conf.json` unter `plugins.updater.pubkey`.
+2. Der private Schluessel darf niemals ins Repository, sondern muss als GitHub Actions
+   Secret hinterlegt sein: Repository -> Settings -> Secrets and variables -> Actions ->
+   "New repository secret":
+   - `TAURI_SIGNING_PRIVATE_KEY`: Inhalt der privaten Schluesseldatei.
+   - `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`: Passwort des Schluessels (leer lassen, wenn
+     der Schluessel ohne Passwort erzeugt wurde, das Secret dann mit leerem Wert anlegen).
+   Ohne diese beiden Secrets schlaegt der Release-Build bei einem Versions-Tag fehl,
+   weil `createUpdaterArtifacts` in der `tauri.conf.json` signierte Artefakte verlangt.
+3. Ablauf fuer ein neues Release bleibt wie oben beschrieben (Versionsnummer anheben,
+   Tag pushen), der Workflow nutzt bei einem Versions-Tag automatisch
+   `tauri-apps/tauri-action`, das den Installer signiert und zusaetzlich eine
+   `latest.json` (Update-Manifest) mit an das Release haengt. Der Updater im Programm
+   liest genau diese Datei ueber `https://github.com/kiwerkepro-org/novaimage/releases/latest/download/latest.json`.
+
+Wichtig: Ein bereits installiertes NovaImage ohne Updater (Version 0.1.0) findet dieses
+Update-System nicht automatisch, dafuer muesste die 0.1.0 einmal manuell neu installiert
+werden. Ab der ersten Version mit Updater greift die automatische Aktualisierung dann
+fuer alle folgenden Releases.
 
 ## Deinstallieren
 

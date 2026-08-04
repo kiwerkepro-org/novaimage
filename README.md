@@ -51,6 +51,10 @@ Dunkel/Hell laesst sich oben rechts umschalten, Standard ist Dunkel. Die Einstel
 - Der ZIP Download wird ohne externe Bibliothek erzeugt (Store Format, unkomprimiert).
 - Farben/Schriften (Space Grotesk, Inter, JetBrains Mono) nach KI-WERKE Brand Guide. Schriften werden online von Google Fonts geladen, offline greift ein Systemschrift Fallback, die Bildverarbeitung selbst bleibt davon unberuehrt und funktioniert immer offline.
 - Barrierefreiheit gegen WCAG 2.1 AA geprueft (Kontraste gerechnet, Tastaturbedienung, Label-Verknuepfungen, Alt-Texte). Details siehe Audit vom 2026-08-04 im Gespraechsverlauf, offene Punkte: keine.
+- Die installierte Windows App prueft beim Start automatisch auf neue Versionen (Tauri Updater Plugin,
+  signierte Update-Manifeste, kryptografisch abgesichert ueber Minisign). Erscheint ein Update, zeigt
+  die App ein Banner, ein Klick installiert es und startet neu. Details zur Einrichtung siehe
+  `tauri-app/BAUANLEITUNG.md`.
 
 ## Grenzen
 
@@ -62,10 +66,9 @@ Dunkel/Hell laesst sich oben rechts umschalten, Standard ist Dunkel. Die Einstel
 ## Naechste Schritte (geplant)
 
 - Videokennzeichnung als spaetere Erweiterung.
-- Optional: In-App Auto Update ueber Tauri Updater Plugin (braeuchte zusaetzliche Signierschluessel).
 - Code Signing des Windows Installers ueber SignPath Foundation (kostenlos fuer Open Source Projekte),
   damit die SmartScreen Warnung beim ersten Start verschwindet. Voraussetzung (MIT Lizenz) ist erfuellt,
-  Anmeldung bei signpath.org steht noch aus.
+  Bewerbung bei signpath.org ist eingereicht, Rueckmeldung steht noch aus.
 
 ## Lizenz
 

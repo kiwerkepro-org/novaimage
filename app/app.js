@@ -438,4 +438,45 @@
     await saveBlob(zipBlob, 'novaimage-kennzeichnung_' + dateStr + '.zip', null);
   });
 
+  // ---------- Auto Update (nur in der installierten Tauri App, im Standalone Browser passiert nichts) ----------
+  const updateBanner = $('updateBanner');
+  const updateBannerText = $('updateBannerText');
+  const updateInstallBtn = $('updateInstallBtn');
+  const updateDismissBtn = $('updateDismissBtn');
+  let pendingUpdate = null;
+
+  updateDismissBtn.addEventListener('click', () => {
+    updateBanner.style.display = 'none';
+  });
+
+  updateInstallBtn.addEventListener('click', async () => {
+    if (!pendingUpdate) return;
+    updateInstallBtn.disabled = true;
+    updateInstallBtn.textContent = 'Wird installiert...';
+    try {
+      await pendingUpdate.downloadAndInstall();
+      await window.__TAURI__.process.relaunch();
+    } catch (err) {
+      updateInstallBtn.disabled = false;
+      updateInstallBtn.textContent = 'Jetzt installieren';
+      updateBannerText.innerHTML = '<strong>Update fehlgeschlagen.</strong> Bitte spaeter erneut versuchen oder den Installer manuell von GitHub laden.';
+    }
+  });
+
+  async function checkForUpdate() {
+    if (!isTauri() || !window.__TAURI__.updater) return;
+    try {
+      const update = await window.__TAURI__.updater.check();
+      if (update) {
+        pendingUpdate = update;
+        updateBannerText.innerHTML =
+          '<strong>Update verfuegbar: Version ' + update.version + '.</strong> Jetzt installieren, NovaImage startet danach neu.';
+        updateBanner.style.display = 'flex';
+      }
+    } catch (err) {
+      // Kein Internet oder GitHub gerade nicht erreichbar, still ignorieren, kein Fehler fuer den Nutzer noetig.
+    }
+  }
+  checkForUpdate();
+
 })();

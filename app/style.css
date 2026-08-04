@@ -295,3 +295,21 @@ button:disabled { opacity: 0.4; cursor: not-allowed; }
   margin-bottom: 18px;
 }
 .privacy-note strong { color: var(--accent-text); }
+
+.update-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+.update-banner strong { color: var(--accent-text); }
+.update-banner-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.update-banner-actions button { padding: 7px 12px; font-size: 13px; }
