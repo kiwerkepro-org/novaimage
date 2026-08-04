@@ -3,6 +3,14 @@
 Ein Tool von KI-WERKE zur Kennzeichnung KI generierter oder KI bearbeiteter Bilder,
 gemaess Art. 50 EU KI Verordnung.
 
+> **Kostenlos, und das bleibt so.** NovaImage kostet dich nichts, Entwicklung und
+> Weiterbau aber schon. Wenn dir das Tool hilft, freue ich mich ueber eine Spende:
+> [PayPal Spende](https://www.paypal.com/donate/?hosted_button_id=FLPZ7XCCJNS52)
+
+> **Mehr als nur dieses Tool.** NovaImage ist der Anfang, es sind noch weitere Tools
+> angedacht. Wer sehen will, was als Naechstes kommt, oder mitreden moechte: die
+> [KIW Schmiede Community auf Skool](https://www.skool.com/kiw-schmiede-9100)
+
 ## Hintergrund
 
 Artikel 50 der EU KI Verordnung (KI VO) verlangt seit dem 2. August 2026, dass bestimmte KI generierte Inhalte maschinenlesbar gekennzeichnet werden, vorrangig durch Wasserzeichen oder Metadaten. Betroffen sind unter anderem Personen und Unternehmen, die KI generierte Bilder etwa im Marketing einsetzen. Bei Verstoessen drohen Bussgelder bis zu 15 Millionen Euro oder 3 Prozent des Jahresumsatzes.
