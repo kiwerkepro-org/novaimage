@@ -463,8 +463,10 @@
     }
   });
 
+  // Rueckgabewert: 'found' | 'none' | 'error', damit der manuelle Button dem
+  // Nutzer eine Rueckmeldung geben kann, auch wenn kein Update verfuegbar ist.
   async function checkForUpdate() {
-    if (!isTauri() || !window.__TAURI__.updater) return;
+    if (!isTauri() || !window.__TAURI__.updater) return 'none';
     try {
       const update = await window.__TAURI__.updater.check();
       if (update) {
@@ -472,11 +474,44 @@
         updateBannerText.innerHTML =
           '<strong>Update verfügbar: Version ' + update.version + '.</strong> Jetzt installieren, NovaImage startet danach neu.';
         updateBanner.style.display = 'flex';
+        return 'found';
       }
+      return 'none';
     } catch (err) {
       // Kein Internet oder GitHub gerade nicht erreichbar, still ignorieren, kein Fehler für den Nutzer nötig.
+      return 'error';
     }
   }
+
+  // Manueller "Nach Updates suchen" Button, nur sichtbar in der installierten
+  // Tauri App. Der automatische Check beim Start reicht nicht aus, weil man
+  // dafuer sonst die App schliessen und neu oeffnen muesste.
+  const checkUpdateBtn = $('checkUpdateBtn');
+  if (isTauri()) {
+    checkUpdateBtn.style.display = 'inline-flex';
+  }
+  checkUpdateBtn.addEventListener('click', async () => {
+    checkUpdateBtn.disabled = true;
+    checkUpdateBtn.textContent = 'Prüfe...';
+    const result = await checkForUpdate();
+    if (result === 'found') {
+      checkUpdateBtn.disabled = false;
+      checkUpdateBtn.textContent = 'Nach Updates suchen';
+    } else if (result === 'error') {
+      checkUpdateBtn.textContent = 'Prüfung fehlgeschlagen';
+      setTimeout(() => {
+        checkUpdateBtn.disabled = false;
+        checkUpdateBtn.textContent = 'Nach Updates suchen';
+      }, 3000);
+    } else {
+      checkUpdateBtn.textContent = 'Bereits aktuell';
+      setTimeout(() => {
+        checkUpdateBtn.disabled = false;
+        checkUpdateBtn.textContent = 'Nach Updates suchen';
+      }, 3000);
+    }
+  });
+
   checkForUpdate();
 
 })();

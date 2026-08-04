@@ -59,11 +59,12 @@ Ohne Versions-Tag baut die Cloud nur ein Artifact, das nach 30 Tagen automatisch
 verschwindet, das war der Punkt, den du zu Recht angesprochen hast. Für ein
 dauerhaftes, versioniertes GitHub Release:
 
-1. Versionsnummer an drei Stellen anheben (muss überall gleich sein), z.B. von 0.1.0
+1. Versionsnummer an vier Stellen anheben (muss überall gleich sein), z.B. von 0.1.0
    auf 0.2.0:
    - `tauri-app/package.json` -> `"version"`
    - `tauri-app/src-tauri/Cargo.toml` -> `version = "..."`
    - `tauri-app/src-tauri/tauri.conf.json` -> `"version"`
+   - `app/index.html` -> `<span id="versionTag">` (sichtbare Versionsanzeige in der App)
 2. Aenderungen committen wie gewohnt.
 3. Einen Versions-Tag setzen und pushen:
 

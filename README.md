@@ -35,6 +35,26 @@ GITHUB_SETUP.md
 BAUANLEITUNG.md (in tauri-app/)
 ```
 
+## Browser-Variante herunterladen (ohne Installation)
+
+Kein Git nötig, kein Konto, keine Installation:
+
+1. Oben auf dieser GitHub-Seite auf den grünen Button **Code** klicken.
+2. Im Menü **Download ZIP** auswählen.
+3. Die heruntergeladene ZIP-Datei entpacken (Rechtsklick -> "Alle extrahieren").
+4. In den entpackten Ordner wechseln, dort in den Unterordner `app`.
+5. Die Datei `index.html` doppelt anklicken, sie öffnet sich im Standardbrowser.
+
+Das war's, ab hier direkt einsatzbereit. Für spätere Versionen einfach dieselben Schritte
+mit einer neuen ZIP-Datei wiederholen, es gibt nichts zu deinstallieren oder zu überschreiben,
+der alte Ordner kann einfach gelöscht werden.
+
+Wer Git kennt, kann alternativ auch klonen:
+
+```
+git clone https://github.com/kiwerkepro-org/novaimage.git
+```
+
 ## Nutzung
 
 1. Datei `app/index.html` doppelt anklicken, sie öffnet sich im Standardbrowser. Kein Server, keine Installation nötig.

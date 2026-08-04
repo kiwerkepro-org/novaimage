@@ -1,6 +1,6 @@
 [package]
 name = "novaimage"
-version = "0.1.4"
+version = "0.1.5"
 edition = "2021"
 description = "NovaImage, ein Tool von KI-WERKE zur KI Bildkennzeichnung"
 
