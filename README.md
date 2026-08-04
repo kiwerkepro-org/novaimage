@@ -72,9 +72,19 @@ Dunkel/Hell lässt sich oben rechts umschalten, Standard ist Dunkel. Die Einstel
 
 - Videokennzeichnung als spätere Erweiterung.
 - Code Signing des Windows Installers über SignPath Foundation (kostenlos für Open Source Projekte),
-  damit die SmartScreen Warnung beim ersten Start verschwindet. Voraussetzung (MIT Lizenz) ist erfüllt,
-  Bewerbung bei signpath.org ist eingereicht, Rückmeldung steht noch aus.
+  damit die SmartScreen Warnung beim ersten Start verschwindet. Voraussetzung (anerkannte Open Source
+  Lizenz) ist erfüllt, Bewerbung bei signpath.org ist eingereicht, Rückmeldung steht noch aus.
 
 ## Lizenz
 
-MIT, siehe [LICENSE](LICENSE).
+GNU General Public License v3.0 (GPLv3), siehe [LICENSE](LICENSE). Wer den Code verändert und
+weitergibt, muss den veränderten Quellcode ebenfalls unter der GPLv3 offenlegen, das gilt auch bei
+kommerzieller Nutzung.
+
+## Markenrechte
+
+Die Namen "NovaImage", "NovaFlow", "KI-WERKE" und "KIW Schmiede" sowie die zugehörigen Logos sind
+eigenständig geschützte Kennzeichen von KI-WERKE und ausdrücklich nicht Teil der GPLv3-Lizenz. Der
+Quellcode darf verändert und weitergegeben werden, die Namen und Logos dürfen dabei aber nicht für
+eigene, insbesondere abgewandelte oder umbenannte Versionen verwendet werden. Details siehe
+[LICENSE](LICENSE).
