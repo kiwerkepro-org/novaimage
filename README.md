@@ -53,7 +53,7 @@ Dunkel/Hell lässt sich oben rechts umschalten, Standard ist Dunkel. Die Einstel
 - Ausgabeformat ist immer PNG, damit die Metadaten zuverlässig eingebettet werden können.
 - Zusätzliche Metadaten werden als iTXt Chunks in die PNG Datei geschrieben: ein Beschreibungstext sowie ein XMP Paket mit IPTC `DigitalSourceType` (`trainedAlgorithmicMedia` für vollständig KI generiert, `compositeWithTrainedAlgorithmicMedia` für KI unterstützt bearbeitet). Bewusst unsigniert, kein C2PA Zertifikat.
 - Der ZIP Download wird ohne externe Bibliothek erzeugt (Store Format, unkomprimiert).
-- Farben/Schriften (Space Grotesk, Inter, JetBrains Mono) nach KI-WERKE Brand Guide. Schriften werden online von Google Fonts geladen, offline greift ein Systemschrift Fallback, die Bildverarbeitung selbst bleibt davon unberührt und funktioniert immer offline.
+- Farben/Schriften (Space Grotesk, Inter, JetBrains Mono) nach KI-WERKE Brand Guide. Die Schriften liegen lokal im Programm (`app/assets/fonts/`, SIL Open Font License, Lizenztexte liegen bei), es wird keine Verbindung zu Google Fonts oder einem anderen externen Schriftendienst aufgebaut. NovaImage läuft dadurch komplett offline und ohne jede Netzwerkverbindung.
 - Barrierefreiheit gegen WCAG 2.1 AA geprüft (Kontraste gerechnet, Tastaturbedienung, Label-Verknüpfungen, Alt-Texte). Details siehe Audit vom 2026-08-04 im Gesprächsverlauf, offene Punkte: keine.
 - Die installierte Windows App prüft beim Start automatisch auf neue Versionen (Tauri Updater Plugin,
   signierte Update-Manifeste, kryptografisch abgesichert über Minisign). Erscheint ein Update, zeigt
