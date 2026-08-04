@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaImage, ein Tool von KI-WERKE</title>
+<link rel="icon" href="assets/kiwerke-logo.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand-row">
+      <div class="brand-logo"><img src="assets/kiwerke-logo-master.png" alt="KI-WERKE Logo"></div>
+      <div>
+        <div class="product-of">Ein Tool von KI-WERKE</div>
+        <h1>NovaImage</h1>
+        <div class="sub">
+          Versieht Bilder mit einem sichtbaren KI Hinweis und optional mit zusaetzlichen,
+          maschinenlesbaren Metadaten gemaess Artikel 50 der EU KI Verordnung (KI VO).
+        </div>
+        <span class="badge-hint">Art. 50 EU KI VO, in Kraft seit 2. August 2026</span>
+      </div>
+    </div>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Farbschema wechseln">
+      <svg class="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <span id="themeLabel">Dunkel</span>
+    </button>
+  </header>
+
+  <div class="privacy-note">
+    <strong>Läuft lokal:</strong> Bildverarbeitung passiert ausschliesslich in diesem Fenster,
+    es werden keine Bilder hochgeladen oder irgendwohin gesendet. Schriftarten werden beim ersten
+    Start online nachgeladen (Google Fonts), ohne Internet nutzt die Oberflaeche automatisch
+    Systemschriften, die Bildverarbeitung selbst funktioniert immer vollstaendig offline.
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="panel">
+        <h2>Label / Branding</h2>
+
+        <div class="row">
+          <label>Art des Labels</label>
+          <div class="radio-group">
+            <label><input type="radio" name="labelMode" value="text" checked> Text</label>
+            <label><input type="radio" name="labelMode" value="logo"> Eigenes Logo</label>
+          </div>
+        </div>
+
+        <div class="row" id="textOptions">
+          <label>Labeltext</label>
+          <input type="text" id="labelText" value="KI-generiert">
+
+          <div class="row-inline" style="margin-top:10px;">
+            <div style="flex:1;">
+              <label>Hintergrund</label>
+              <input type="color" id="bgColor" value="#111827">
+            </div>
+            <div style="flex:1;">
+              <label>Textfarbe</label>
+              <input type="color" id="textColor" value="#F4F5F7">
+            </div>
+          </div>
+          <div class="checkbox-row" style="margin-top:10px;">
+            <input type="checkbox" id="transparentBg">
+            <label for="transparentBg">Hintergrund transparent (nur Schrift, dezenter)</label>
+          </div>
+        </div>
+
+        <div class="row" id="logoOptions" style="display:none;">
+          <label>Eigenes Logo (PNG mit Transparenz empfohlen, JPEG geht auch)</label>
+          <input type="file" id="logoInput" accept="image/*">
+        </div>
+
+        <div class="row">
+          <label>Position</label>
+          <select id="position">
+            <option value="br" selected>Unten rechts</option>
+            <option value="bl">Unten links</option>
+            <option value="tr">Oben rechts</option>
+            <option value="tl">Oben links</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label>Groesse <span class="value-tag" id="sizeTag">18%</span></label>
+          <input type="range" id="sizePercent" min="6" max="40" value="18">
+        </div>
+
+        <div class="row">
+          <label>Randabstand <span class="value-tag" id="marginTag">3%</span></label>
+          <input type="range" id="marginPercent" min="1" max="12" value="3">
+        </div>
+
+        <div class="row">
+          <label>Deckkraft <span class="value-tag" id="opacityTag">90%</span></label>
+          <input type="range" id="opacity" min="30" max="100" value="90">
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Metadaten</h2>
+        <div class="checkbox-row">
+          <input type="checkbox" id="writeMetadata" checked>
+          <label for="writeMetadata">Zusaetzlich maschinenlesbare Metadaten einbetten</label>
+        </div>
+        <div class="row" id="metaOptions" style="margin-top:14px;">
+          <label>Art der KI Beteiligung</label>
+          <select id="sourceType">
+            <option value="trainedAlgorithmicMedia">Vollstaendig KI generiert</option>
+            <option value="compositeWithTrainedAlgorithmicMedia">KI unterstuetzt / bearbeitet</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>Beschreibungstext in den Metadaten</label>
+          <textarea id="metaText">Dieses Bild wurde mit Kuenstlicher Intelligenz erstellt beziehungsweise bearbeitet. Kennzeichnung gemaess Art. 50 EU KI Verordnung.</textarea>
+        </div>
+        <div class="hint-small">
+          Es wird ein IPTC konformer Digital Source Type sowie ein Beschreibungstext als
+          iTXt/XMP Chunk in die PNG Datei geschrieben, unsigniert (kein C2PA Zertifikat).
+          Das Bild selbst bleibt unveraendert lesbar.
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Bilder</h2>
+        <div class="dropzone" id="dropzone">
+          <div class="dz-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5-5 5 5M12 5v13"/></svg>
+          </div>
+          <div><strong>Bilder hierher ziehen</strong> oder klicken zum Auswaehlen</div>
+          <div style="font-size:12px;margin-top:6px;">Mehrere Dateien gleichzeitig moeglich, JPG, PNG, WEBP</div>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" multiple style="display:none;">
+
+        <h2 style="margin-top:18px;">Warteschlange <span class="queue-count" id="queueCount"></span></h2>
+        <div id="queue" class="queue">
+          <div class="queue-empty" id="queueEmpty">Noch keine Bilder ausgewaehlt.</div>
+        </div>
+
+        <div class="actions">
+          <button id="processBtn" disabled>Alle Bilder verarbeiten</button>
+          <button id="downloadZipBtn" class="secondary" disabled>
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Alle als ZIP
+          </button>
+          <button id="clearBtn" class="secondary" disabled>Liste leeren</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Vorschau</h2>
+        <select id="previewSelect" class="preview-select" style="display:none;"></select>
+        <div class="preview-box">
+          <div class="preview-empty" id="previewEmpty">Sobald ein Bild ausgewaehlt ist, erscheint hier eine Live-Vorschau des Labels.</div>
+          <canvas id="previewCanvas" style="display:none;"></canvas>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Ergebnisse</h2>
+        <div id="results" class="results">
+          <div class="empty-hint" id="emptyHint">Noch keine Bilder verarbeitet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    Hinweis: NovaImage stellt keine Rechtsberatung dar und ersetzt keine juristische
+    Einzelfallpruefung. Das Einbetten eines sichtbaren Labels und von Metadaten allein
+    garantiert keine vollstaendige rechtliche Konformitaet nach Art. 50 KI VO. Wer sich
+    unsicher ist, ob und wie die Kennzeichnungspflicht im eigenen Fall greift, etwa bei
+    satirischen, redaktionell kontrollierten oder kuenstlerischen Inhalten, sollte
+    rechtlichen Rat einholen.
+  </div>
+
+</div>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

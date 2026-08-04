@@ -1,18 +1,18 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "KI Kennzeichner",
+  "productName": "NovaImage",
   "version": "0.1.0",
-  "identifier": "de.novacompliance.ki-kennzeichner",
+  "identifier": "com.kiwerkepro.novaimage",
   "build": {
-    "frontendDist": "../src"
+    "frontendDist": "../../app"
   },
   "app": {
     "windows": [
       {
-        "title": "KI Kennzeichner, NOVA COMPLIANCE",
-        "width": 1200,
+        "title": "NovaImage, ein Tool von KI-WERKE",
+        "width": 1240,
         "height": 900,
-        "minWidth": 900,
+        "minWidth": 960,
         "minHeight": 700,
         "resizable": true
       }
