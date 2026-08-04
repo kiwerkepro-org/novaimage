@@ -1,9 +1,9 @@
 /*
  * core.js
- * Reine, browserunabhaengige Logik: CRC32, PNG Metadaten Chunks, ZIP Aufbau.
+ * Reine, browserunabhängige Logik: CRC32, PNG Metadaten Chunks, ZIP Aufbau.
  * Kein DOM Zugriff hier, damit dieser Teil separat (z.B. mit Node) testbar bleibt.
  * Wird als klassisches Script eingebunden (kein type="module"), damit es auch
- * ueber file:// ohne CORS Probleme laedt. Stellt window.KICore bereit.
+ * über file:// ohne CORS Probleme lädt. Stellt window.KICore bereit.
  */
 (function (global) {
   "use strict";
@@ -52,7 +52,7 @@
     return (bytes[offset] * 0x1000000) + (bytes[offset + 1] << 16) + (bytes[offset + 2] << 8) + bytes[offset + 3];
   }
 
-  // ---------- PNG: iTXt Chunk bauen und einfuegen ----------
+  // ---------- PNG: iTXt Chunk bauen und einfügen ----------
   function buildITXtChunk(keyword, text) {
     const encoder = new TextEncoder();
     const keywordBytes = asciiBytes(keyword);
@@ -62,7 +62,7 @@
       new Uint8Array([0]), // Kompressions Flag: 0 = unkomprimiert
       new Uint8Array([0]), // Kompressionsmethode
       new Uint8Array([0]), // Sprachtag (leer)
-      new Uint8Array([0]), // uebersetztes Keyword (leer)
+      new Uint8Array([0]), // übersetztes Keyword (leer)
       textBytes
     ]);
     const type = asciiBytes('iTXt');
@@ -71,8 +71,8 @@
   }
 
   // Unsigniertes XMP Paket. Bewusst ohne kryptographische Signatur (kein C2PA
-  // Content Credential), da dafuer eine eigene Zertifizierungsstelle noetig
-  // waere. Nutzt dieselbe IPTC DigitalSourceType Vokabular wie C2PA Manifeste.
+  // Content Credential), da dafür eine eigene Zertifizierungsstelle nötig
+  // wäre. Nutzt dieselbe IPTC DigitalSourceType Vokabular wie C2PA Manifeste.
   function buildXmpChunk(sourceType, description) {
     const safeDesc = description.replace(/[<>&]/g, function (c) {
       return c === '<' ? '&lt;' : c === '>' ? '&gt;' : '&amp;';

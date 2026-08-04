@@ -99,7 +99,7 @@
     dropzone.classList.remove('drag');
     handleFiles(e.dataTransfer.files);
   });
-  // Tastaturbedienung: Enter/Leertaste oeffnen die Dateiauswahl, wie ein Klick.
+  // Tastaturbedienung: Enter/Leertaste öffnen die Dateiauswahl, wie ein Klick.
   dropzone.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
       e.preventDefault();
@@ -359,10 +359,10 @@
   });
 
   // ---------- Speichern: Browser (blob Download) oder Tauri App (nativer Dialog) ----------
-  // In der installierten Tauri App loest ein <a download> auf einer blob URL keinen
-  // Download aus, die WebView blockiert das. Darum dort ueber einen echten
+  // In der installierten Tauri App löst ein <a download> auf einer blob URL keinen
+  // Download aus, die WebView blockiert das. Darum dort über einen echten
   // "Speichern unter" Dialog (Rust Command save_bytes_as) gehen, im normalen
-  // Browser bleibt der herkoemmliche Weg bestehen.
+  // Browser bleibt der herkömmliche Weg bestehen.
   function isTauri() {
     return typeof window.__TAURI__ !== 'undefined' && window.__TAURI__.core;
   }
@@ -459,7 +459,7 @@
     } catch (err) {
       updateInstallBtn.disabled = false;
       updateInstallBtn.textContent = 'Jetzt installieren';
-      updateBannerText.innerHTML = '<strong>Update fehlgeschlagen.</strong> Bitte spaeter erneut versuchen oder den Installer manuell von GitHub laden.';
+      updateBannerText.innerHTML = '<strong>Update fehlgeschlagen.</strong> Bitte später erneut versuchen oder den Installer manuell von GitHub laden.';
     }
   });
 
@@ -470,11 +470,11 @@
       if (update) {
         pendingUpdate = update;
         updateBannerText.innerHTML =
-          '<strong>Update verfuegbar: Version ' + update.version + '.</strong> Jetzt installieren, NovaImage startet danach neu.';
+          '<strong>Update verfügbar: Version ' + update.version + '.</strong> Jetzt installieren, NovaImage startet danach neu.';
         updateBanner.style.display = 'flex';
       }
     } catch (err) {
-      // Kein Internet oder GitHub gerade nicht erreichbar, still ignorieren, kein Fehler fuer den Nutzer noetig.
+      // Kein Internet oder GitHub gerade nicht erreichbar, still ignorieren, kein Fehler für den Nutzer nötig.
     }
   }
   checkForUpdate();

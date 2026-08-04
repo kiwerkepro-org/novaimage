@@ -17,8 +17,8 @@
         <div class="product-of">Ein Tool von KI-WERKE</div>
         <h1>NovaImage</h1>
         <div class="sub">
-          Versieht Bilder mit einem sichtbaren KI Hinweis und optional mit zusaetzlichen,
-          maschinenlesbaren Metadaten gemaess Artikel 50 der EU KI Verordnung (KI VO).
+          Versieht Bilder mit einem sichtbaren KI Hinweis und optional mit zusätzlichen,
+          maschinenlesbaren Metadaten gemäß Artikel 50 der EU KI Verordnung (KI VO).
         </div>
         <span class="badge-hint">Art. 50 EU KI VO, in Kraft seit 2. August 2026</span>
       </div>
@@ -32,18 +32,18 @@
 
   <main>
   <div class="update-banner" id="updateBanner" style="display:none;" role="status" aria-live="polite">
-    <span id="updateBannerText"><strong>Update verfuegbar.</strong> Eine neue Version von NovaImage steht bereit.</span>
+    <span id="updateBannerText"><strong>Update verfügbar.</strong> Eine neue Version von NovaImage steht bereit.</span>
     <div class="update-banner-actions">
       <button id="updateInstallBtn" type="button">Jetzt installieren</button>
-      <button id="updateDismissBtn" type="button" class="secondary">Spaeter</button>
+      <button id="updateDismissBtn" type="button" class="secondary">Später</button>
     </div>
   </div>
 
   <div class="privacy-note">
-    <strong>Läuft lokal:</strong> Bildverarbeitung passiert ausschliesslich in diesem Fenster,
+    <strong>Läuft lokal:</strong> Bildverarbeitung passiert ausschließlich in diesem Fenster,
     es werden keine Bilder hochgeladen oder irgendwohin gesendet. Schriftarten werden beim ersten
-    Start online nachgeladen (Google Fonts), ohne Internet nutzt die Oberflaeche automatisch
-    Systemschriften, die Bildverarbeitung selbst funktioniert immer vollstaendig offline.
+    Start online nachgeladen (Google Fonts), ohne Internet nutzt die Oberfläche automatisch
+    Systemschriften, die Bildverarbeitung selbst funktioniert immer vollständig offline.
   </div>
 
   <div class="grid">
@@ -95,7 +95,7 @@
         </div>
 
         <div class="row">
-          <label for="sizePercent">Groesse <span class="value-tag" id="sizeTag">18%</span></label>
+          <label for="sizePercent">Größe <span class="value-tag" id="sizeTag">18%</span></label>
           <input type="range" id="sizePercent" min="6" max="40" value="18">
         </div>
 
@@ -114,23 +114,23 @@
         <h2>Metadaten</h2>
         <div class="checkbox-row">
           <input type="checkbox" id="writeMetadata" checked>
-          <label for="writeMetadata">Zusaetzlich maschinenlesbare Metadaten einbetten</label>
+          <label for="writeMetadata">Zusätzlich maschinenlesbare Metadaten einbetten</label>
         </div>
         <div class="row" id="metaOptions" style="margin-top:14px;">
           <label for="sourceType">Art der KI Beteiligung</label>
           <select id="sourceType">
-            <option value="trainedAlgorithmicMedia">Vollstaendig KI generiert</option>
-            <option value="compositeWithTrainedAlgorithmicMedia">KI unterstuetzt / bearbeitet</option>
+            <option value="trainedAlgorithmicMedia">Vollständig KI generiert</option>
+            <option value="compositeWithTrainedAlgorithmicMedia">KI unterstützt / bearbeitet</option>
           </select>
         </div>
         <div class="row">
           <label for="metaText">Beschreibungstext in den Metadaten</label>
-          <textarea id="metaText">Dieses Bild wurde mit Kuenstlicher Intelligenz erstellt beziehungsweise bearbeitet. Kennzeichnung gemaess Art. 50 EU KI Verordnung.</textarea>
+          <textarea id="metaText">Dieses Bild wurde mit Künstlicher Intelligenz erstellt beziehungsweise bearbeitet. Kennzeichnung gemäß Art. 50 EU KI Verordnung.</textarea>
         </div>
         <div class="hint-small">
           Es wird ein IPTC konformer Digital Source Type sowie ein Beschreibungstext als
           iTXt/XMP Chunk in die PNG Datei geschrieben, unsigniert (kein C2PA Zertifikat).
-          Das Bild selbst bleibt unveraendert lesbar.
+          Das Bild selbst bleibt unverändert lesbar.
         </div>
       </div>
     </div>
@@ -139,18 +139,18 @@
       <div class="panel">
         <h2>Bilder</h2>
         <div class="dropzone" id="dropzone" role="button" tabindex="0"
-             aria-label="Bilder hochladen. Klicken oder Dateien hierher ziehen, mehrere Bilder moeglich">
+             aria-label="Bilder hochladen. Klicken oder Dateien hierher ziehen, mehrere Bilder möglich">
           <div class="dz-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5-5 5 5M12 5v13"/></svg>
           </div>
-          <div><strong>Bilder hierher ziehen</strong> oder klicken zum Auswaehlen</div>
-          <div style="font-size:12px;margin-top:6px;">Mehrere Dateien gleichzeitig moeglich, JPG, PNG, WEBP</div>
+          <div><strong>Bilder hierher ziehen</strong> oder klicken zum Auswählen</div>
+          <div style="font-size:12px;margin-top:6px;">Mehrere Dateien gleichzeitig möglich, JPG, PNG, WEBP</div>
         </div>
         <input type="file" id="fileInput" accept="image/*" multiple style="display:none;">
 
         <h2 style="margin-top:18px;">Warteschlange <span class="queue-count" id="queueCount"></span></h2>
         <div id="queue" class="queue">
-          <div class="queue-empty" id="queueEmpty">Noch keine Bilder ausgewaehlt.</div>
+          <div class="queue-empty" id="queueEmpty">Noch keine Bilder ausgewählt.</div>
         </div>
 
         <div class="actions">
@@ -165,9 +165,9 @@
 
       <div class="panel">
         <h2>Vorschau</h2>
-        <select id="previewSelect" class="preview-select" style="display:none;" aria-label="Bild fuer Vorschau auswaehlen"></select>
+        <select id="previewSelect" class="preview-select" style="display:none;" aria-label="Bild für Vorschau auswählen"></select>
         <div class="preview-box">
-          <div class="preview-empty" id="previewEmpty">Sobald ein Bild ausgewaehlt ist, erscheint hier eine Live-Vorschau des Labels.</div>
+          <div class="preview-empty" id="previewEmpty">Sobald ein Bild ausgewählt ist, erscheint hier eine Live-Vorschau des Labels.</div>
           <canvas id="previewCanvas" role="img" aria-label="Live Vorschau der Kennzeichnung" style="display:none;"></canvas>
         </div>
       </div>
@@ -184,10 +184,10 @@
 
   <div class="footer-note">
     Hinweis: NovaImage stellt keine Rechtsberatung dar und ersetzt keine juristische
-    Einzelfallpruefung. Das Einbetten eines sichtbaren Labels und von Metadaten allein
-    garantiert keine vollstaendige rechtliche Konformitaet nach Art. 50 KI VO. Wer sich
+    Einzelfallprüfung. Das Einbetten eines sichtbaren Labels und von Metadaten allein
+    garantiert keine vollständige rechtliche Konformität nach Art. 50 KI VO. Wer sich
     unsicher ist, ob und wie die Kennzeichnungspflicht im eigenen Fall greift, etwa bei
-    satirischen, redaktionell kontrollierten oder kuenstlerischen Inhalten, sollte
+    satirischen, redaktionell kontrollierten oder künstlerischen Inhalten, sollte
     rechtlichen Rat einholen.
   </div>
 

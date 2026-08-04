@@ -3,9 +3,9 @@
 use base64::{engine::general_purpose, Engine as _};
 use std::fs;
 
-// Speichert Bytes (als Base64 von der Weboberflaeche uebergeben) ueber einen
-// echten nativen "Speichern unter" Dialog. Noetig, weil die WebView den
-// normalen <a download> Browser-Mechanismus fuer blob URLs nicht ausloest.
+// Speichert Bytes (als Base64 von der Weboberfläche übergeben) über einen
+// echten nativen "Speichern unter" Dialog. Nötig, weil die WebView den
+// normalen <a download> Browser-Mechanismus für blob URLs nicht auslöst.
 #[tauri::command]
 fn save_bytes_as(suggested_name: String, base64_data: String) -> Result<String, String> {
     let bytes = general_purpose::STANDARD
