@@ -1,27 +1,19 @@
-# Bauanleitung: Windows Installer
+# Bauanleitung: NovaImage Windows Installer
 
-Dieses Verzeichnis enthaelt ein fertiges Tauri Projekt, das den KI Kennzeichner als
-eigenstaendige Windows Anwendung mit Installer (.exe und .msi) verpackt.
-
-Wichtiger Hinweis: Der eigentliche Installer konnte hier nicht gebaut werden, da die
-Baumgebung ein Linux System ohne Rust Toolchain, ohne Windows Build Werkzeuge und ohne
-Root Rechte fuer Systempakete ist. Ein Windows Installer muss auf einem Windows Rechner
-(oder per Cloud Build, siehe unten) erzeugt werden. Alle Konfigurationsdateien
-(package.json, Cargo.toml, tauri.conf.json) wurden auf Gueltigkeit geprueft.
+Dieses Verzeichnis enthaelt das Tauri Projekt, das NovaImage als eigenstaendige Windows
+Anwendung mit Installer (.exe und .msi) verpackt. Der Installer selbst kann nicht in
+dieser Sandbox gebaut werden (Linux, kein Rust, keine Windows Build Werkzeuge, keine
+Root Rechte), sondern nur auf einem Windows Rechner oder per GitHub Actions.
 
 ## Weg 1: Auf dem eigenen Windows Rechner bauen
 
 Einmalige Voraussetzungen:
 
-1. Node.js (LTS Version) installieren: https://nodejs.org
-2. Rust installieren ueber https://rustup.rs (rustup-init.exe herunterladen und ausfuehren)
-3. Waehrend der Rust Installation beziehungsweise danach: "Microsoft C++ Build Tools"
-   installieren (Komponente "Desktop development with C++" aus dem Visual Studio
-   Installer, wird fuer die Windows Kompilierung benoetigt).
-4. WebView2 Runtime ist auf aktuellen Windows 10/11 Systemen normalerweise bereits
-   vorinstalliert. Falls nicht: https://developer.microsoft.com/microsoft-edge/webview2
-
-Danach in einer Eingabeaufforderung oder PowerShell in diesen Ordner wechseln:
+1. Node.js (LTS Version): https://nodejs.org
+2. Rust ueber https://rustup.rs
+3. Waehrend/nach der Rust Installation: "Microsoft C++ Build Tools" (Komponente
+   "Desktop development with C++" aus dem Visual Studio Installer).
+4. WebView2 Runtime ist auf aktuellen Windows 10/11 Systemen normalerweise schon dabei.
 
 ```
 cd tauri-app
@@ -29,30 +21,75 @@ npm install
 npm run tauri build
 ```
 
-Der Installer liegt danach unter:
+Installer liegt danach unter:
 
 ```
-src-tauri\target\release\bundle\nsis\KI Kennzeichner_0.1.0_x64-setup.exe
-src-tauri\target\release\bundle\msi\KI Kennzeichner_0.1.0_x64_en-US.msi
+src-tauri\target\release\bundle\nsis\NovaImage_0.1.0_x64-setup.exe
+src-tauri\target\release\bundle\msi\NovaImage_0.1.0_x64_en-US.msi
 ```
 
-Zum Testen ohne Installer, mit Live Neuladen waehrend der Entwicklung:
+Zum Testen ohne Installer, mit Live Neuladen: `npm run tauri dev`
+
+## Weg 2: Automatisch in der Cloud bauen (GitHub Actions)
+
+Ist bereits eingerichtet unter `.github/workflows/build.yml`. Laeuft automatisch bei
+jedem Push, der `tauri-app/` veraendert, und kann jederzeit manuell ueber "Run workflow"
+im Actions Tab gestartet werden. Ergebnis liegt dort als Artifact.
+
+## Ein echtes Release veroeffentlichen (mit Versionsnummer)
+
+Ohne Versions-Tag baut die Cloud nur ein Artifact, das nach 30 Tagen automatisch
+verschwindet, das war der Punkt, den du zu Recht angesprochen hast. Fuer ein
+dauerhaftes, versioniertes GitHub Release:
+
+1. Versionsnummer an drei Stellen anheben (muss ueberall gleich sein), z.B. von 0.1.0
+   auf 0.2.0:
+   - `tauri-app/package.json` -> `"version"`
+   - `tauri-app/src-tauri/Cargo.toml` -> `version = "..."`
+   - `tauri-app/src-tauri/tauri.conf.json` -> `"version"`
+2. Aenderungen committen wie gewohnt.
+3. Einen Versions-Tag setzen und pushen:
 
 ```
-npm run tauri dev
+git tag v0.2.0
+git push origin v0.2.0
 ```
 
-## Weg 2: Automatisch in der Cloud bauen (ohne eigene Installation)
+4. Der Tag-Push loest den Workflow erneut aus, baut den Installer und legt diesmal
+   zusaetzlich automatisch ein GitHub Release mit dem Namen des Tags an, der Installer
+   (.exe und .msi) haengt als Download-Datei direkt am Release, dauerhaft, nicht nur
+   30 Tage. Zu finden im Repository unter dem Reiter "Releases" (rechte Seitenleiste
+   auf der Hauptseite des Repos).
 
-Falls das Projekt in ein GitHub Repository gelegt wird, kann der Installer automatisch
-von GitHub Actions auf einem echten Windows Runner gebaut werden, ganz ohne dass Rust
-oder Node lokal installiert werden muessen. Dafuer eine Datei
-`.github/workflows/build.yml` mit der offiziellen Action `tauri-apps/tauri-action`
-anlegen. Sag Bescheid, falls das gewuenscht ist, dann lege ich die Workflow Datei an.
+## Wie Updates beim Nutzer ankommen
+
+Aktuell gibt es noch keinen automatischen In-App-Updater (siehe README, "Naechste
+Schritte"), das braeuchte zusaetzliche Signierschluessel fuers Update-Manifest. Bis
+dahin ist der Ablauf manuell:
+
+1. Neues Release wie oben erzeugen (Tag pushen).
+2. Neue Installer-Datei vom GitHub Release herunterladen.
+3. Installer ausfuehren. Da Produktname und Identifier (`com.kiwerkepro.novaimage`)
+   gleich bleiben, erkennt der NSIS/MSI Installer die vorhandene Installation und
+   ersetzt sie durch die neue Version (Upgrade an Ort und Stelle), ein vorheriges
+   Deinstallieren ist nicht noetig.
+
+## Deinstallieren
+
+Ganz normal wie jedes andere Windows Programm, ueber einen der folgenden Wege:
+
+- Windows Einstellungen -> Apps -> Installierte Apps -> "NovaImage" suchen -> Deinstallieren
+- Oder Systemsteuerung -> Programme -> Programm deinstallieren -> "NovaImage"
+- Oder, falls per NSIS mit Startmenue-Eintrag installiert: Startmenue -> NovaImage
+  Ordner -> "Uninstall NovaImage"
+
+Das funktioniert automatisch, weil sowohl der NSIS- als auch der MSI-Installer von
+Tauri einen regulaeren Windows Deinstallations-Eintrag anlegen, dafuer muss nichts
+zusaetzlich konfiguriert werden.
 
 ## Warum ueberhaupt eine eigene App statt der HTML Datei
 
-Die HTML Datei (`../ki-kennzeichner.html`) funktioniert weiterhin unabhaengig davon,
-einfach im Browser oeffnen. Die Tauri App bietet zusaetzlich: ein eigenes Programm
-mit Startmenue Eintrag und Symbol, kein sichtbarer Browser drumherum, und einen
-regulaeren Windows Installer/Deinstaller Eintrag in der Systemsteuerung.
+Die HTML Datei (`../app/index.html`) funktioniert weiterhin unabhaengig davon, einfach
+im Browser oeffnen. Die Tauri App bietet zusaetzlich: ein eigenes Programm mit
+Startmenue Eintrag und Symbol, kein sichtbarer Browser drumherum, und einen regulaeren
+Windows Installer/Deinstaller Eintrag.
