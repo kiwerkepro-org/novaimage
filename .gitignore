@@ -3,3 +3,5 @@ tauri-app/src-tauri/target/
 tauri-app/src-tauri/gen/
 .DS_Store
 Thumbs.db
+
+GITHUB_SETUP.md

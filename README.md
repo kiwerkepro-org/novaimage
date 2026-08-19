@@ -31,7 +31,6 @@ app/               <- einzige Quelle für die Oberfläche (Standalone und Tauri 
   app.js           <- UI: Theme, Upload, Vorschau, Verarbeitung
   assets/          <- KI-WERKE Logo (SVG/ICO/PNG)
 tauri-app/         <- Desktop App Gerüst (Windows Installer), lädt aus ../app
-GITHUB_SETUP.md
 BAUANLEITUNG.md (in tauri-app/)
 ```
 
